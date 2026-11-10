@@ -3,15 +3,15 @@
   "configurations": [
     {
       "name": "next-dev",
-      "runtimeExecutable": "/opt/homebrew/bin/bun",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeExecutable": "/opt/homebrew/bin/mise",
+      "runtimeArgs": ["exec", "--", "/opt/homebrew/bin/bun", "run", "dev"],
       "port": 3000,
       "autoPort": true
     },
     {
       "name": "next-dev-webpack",
-      "runtimeExecutable": "bun",
-      "runtimeArgs": ["run", "dev:webpack"],
+      "runtimeExecutable": "/opt/homebrew/bin/mise",
+      "runtimeArgs": ["exec", "--", "/opt/homebrew/bin/bun", "run", "dev:webpack"],
       "port": 3000
     }
   ]
