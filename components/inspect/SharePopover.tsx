@@ -98,7 +98,7 @@ export function SharePopover({ url, title }: SharePopoverProps) {
           </EmailShareButton>
           <WhatsappShareButton
             url={absoluteUrl}
-            title={title}
+            message={title}
             className="!block w-full"
             beforeOnClick={() => setIsOpen(false)}
           >
@@ -106,7 +106,7 @@ export function SharePopover({ url, title }: SharePopoverProps) {
           </WhatsappShareButton>
           <XShareButton
             url={absoluteUrl}
-            title={title}
+            text={title}
             className="!block w-full"
             beforeOnClick={() => setIsOpen(false)}
           >
