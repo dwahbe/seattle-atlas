@@ -121,16 +121,13 @@ export function MapGL({
     const cleanupScrollZoomGate = setupScrollZoomGate(mapInstance, container);
 
     if (showControls) {
-      // Add navigation control
       mapInstance.addControl(new mapboxgl.NavigationControl(), 'bottom-right');
 
-      // Add scale control
       mapInstance.addControl(
         new mapboxgl.ScaleControl({ maxWidth: 100, unit: 'imperial' }),
         'bottom-right'
       );
 
-      // Add attribution control
       mapInstance.addControl(new mapboxgl.AttributionControl({ compact: true }), 'bottom-right');
     }
 
@@ -140,7 +137,6 @@ export function MapGL({
       onMapLoad(mapInstance);
     });
 
-    // Track view state changes
     mapInstance.on('moveend', () => {
       const center = mapInstance.getCenter();
       const zoom = mapInstance.getZoom();
@@ -185,7 +181,6 @@ export function MapGL({
     [activeLayers, onFeatureClick]
   );
 
-  // Handle cursor and hover tooltip
   const handleMouseMove = useCallback(
     (e: mapboxgl.MapMouseEvent) => {
       if (!map.current) return;
@@ -222,7 +217,6 @@ export function MapGL({
     [activeLayers, showHoverTooltip]
   );
 
-  // Handle mouse leave
   const handleMouseLeave = useCallback(() => {
     setHoverState(null);
   }, []);
@@ -312,7 +306,6 @@ export function MapGL({
 
     const mapInstance = map.current;
 
-    // Clear previous highlight
     if (previousInspectedRef.current) {
       try {
         const { source, id } = previousInspectedRef.current;
@@ -329,7 +322,6 @@ export function MapGL({
       previousInspectedRef.current = null;
     }
 
-    // Set new highlight
     if (inspectedFeature) {
       const layerConfig = layerConfigs.find((l) => l.id === inspectedFeature.layerId);
       if (layerConfig && mapInstance.getSource(`source-${inspectedFeature.layerId}`)) {
@@ -359,7 +351,6 @@ export function MapGL({
 
     const mapInstance = map.current;
 
-    // Helper to remove existing highlight layers
     const removeHighlight = () => {
       if (mapInstance.getLayer(HIGHLIGHT_OUTLINE_LAYER_ID)) {
         mapInstance.removeLayer(HIGHLIGHT_OUTLINE_LAYER_ID);
@@ -372,14 +363,11 @@ export function MapGL({
       }
     };
 
-    // Remove existing highlight first
     removeHighlight();
 
-    // Add new highlight if bounds provided
     if (highlightedBounds) {
       const [west, south, east, north] = highlightedBounds;
 
-      // Create a polygon from bounds
       const polygon: GeoJSON.Feature<GeoJSON.Polygon> = {
         type: 'Feature',
         properties: {},
@@ -397,13 +385,11 @@ export function MapGL({
         },
       };
 
-      // Add source
       mapInstance.addSource(HIGHLIGHT_SOURCE_ID, {
         type: 'geojson',
         data: polygon,
       });
 
-      // Add fill layer (subtle)
       mapInstance.addLayer({
         id: HIGHLIGHT_LAYER_ID,
         type: 'fill',
@@ -414,7 +400,6 @@ export function MapGL({
         },
       });
 
-      // Add outline layer (more visible)
       mapInstance.addLayer({
         id: HIGHLIGHT_OUTLINE_LAYER_ID,
         type: 'line',
@@ -438,13 +423,11 @@ export function MapGL({
 
   // Handle the pin marker (click / search / restored inspect point)
   useEffect(() => {
-    // Remove existing marker
     if (markerRef.current) {
       markerRef.current.remove();
       markerRef.current = null;
     }
 
-    // Add new marker if position provided and map is ready
     if (pinPosition && map.current) {
       const marker = new mapboxgl.Marker({
         color: HIGHLIGHT_COLOR,
@@ -463,7 +446,6 @@ export function MapGL({
     };
   }, [pinPosition, isLoaded]);
 
-  // Get the layer config for the hovered feature
   const hoveredLayerConfig = hoverState
     ? layerConfigs.find((config) => config.id === hoverState.layerId) || null
     : null;

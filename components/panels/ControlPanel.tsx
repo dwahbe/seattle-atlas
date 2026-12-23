@@ -42,7 +42,6 @@ export function ControlPanel({
 }: ControlPanelProps) {
   const pathname = usePathname();
 
-  // Determine which base layer is active (if any)
   const activeBaseLayer = BASE_LAYER_IDS.find((id) => activeLayers.includes(id)) || null;
 
   // Remember the user's preferred zoning view so the Simplified/Technical toggle
@@ -60,10 +59,8 @@ export function ControlPanel({
     else setPreferredBaseLayer(layerId);
   };
 
-  // Check if transit is enabled (any transit layer active)
   const isTransitActive = TRANSIT_LAYER_IDS.some((id) => activeLayers.includes(id));
 
-  // Check if bike layer is enabled
   const isBikeActive = activeLayers.includes(BIKE_LAYER_ID);
 
   // Flatten FilterState into the per-layer value-list shape the Legend expects.
@@ -101,7 +98,6 @@ export function ControlPanel({
 
   return (
     <>
-      {/* Panel */}
       <div
         className={`
           absolute left-0 top-0 bottom-0 w-80 z-10
@@ -111,7 +107,6 @@ export function ControlPanel({
           flex flex-col
         `}
       >
-        {/* Header */}
         <div className="flex-none p-4 border-b border-border">
           <div className="flex items-baseline justify-between gap-3 mb-3">
             <Link href="/" className="group">
@@ -139,21 +134,17 @@ export function ControlPanel({
               })}
             </nav>
           </div>
-          {/* Search */}
           <div data-tour="search">
             <PanelSearch onSelect={onSearchSelect} variant="desktop" />
           </div>
         </div>
 
-        {/* Scrollable content */}
         <div className="flex-1 overflow-y-auto overflow-x-hidden [scrollbar-gutter:stable]">
-          {/* Layers */}
           <div className="px-4 py-4" data-tour="layers">
             <h2 className="text-xs font-semibold uppercase tracking-wide text-text-secondary mb-3">
               Layers
             </h2>
             <div className="space-y-1">
-              {/* Zoning Toggle */}
               <div className="flex items-center gap-3 py-1 rounded-lg">
                 <div className="flex-1 min-w-0">
                   <div className="font-medium text-sm text-text-primary">Zoning</div>
@@ -164,7 +155,6 @@ export function ControlPanel({
                   onChange={() => onBaseLayerChange(activeBaseLayer ? null : preferredBaseLayer)}
                 />
               </div>
-              {/* Transit Toggle */}
               <div className="flex items-center gap-3 py-1 rounded-lg">
                 <div className="flex-1 min-w-0">
                   <div className="font-medium text-sm text-text-primary">Transit</div>
@@ -177,7 +167,6 @@ export function ControlPanel({
                   onChange={() => onTransitToggle(!isTransitActive)}
                 />
               </div>
-              {/* Bike Infrastructure Toggle */}
               <div className="flex items-center gap-3 py-1 rounded-lg">
                 <div className="flex-1 min-w-0">
                   <div className="font-medium text-sm text-text-primary">Bike Infrastructure</div>
@@ -203,7 +192,6 @@ export function ControlPanel({
           </div>
         </div>
 
-        {/* Footer */}
         <div className="flex-none p-4 border-t border-border bg-secondary-bg">
           <div className="flex flex-col items-start gap-1.5">
             <div className="flex w-full items-center justify-between gap-2 text-xs">

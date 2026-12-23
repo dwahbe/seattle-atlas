@@ -19,7 +19,6 @@ export {
   resolveLegendItem,
 } from '@/lib/map-expressions';
 
-// Mapbox access token from environment
 export const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN || '';
 
 // Seattle bounds for geocoding
@@ -30,13 +29,11 @@ const SEATTLE_BOUNDS: [number, number, number, number] = [
   47.7341, // north
 ];
 
-// Map style URLs
 export const MAP_STYLES = {
   light: 'mapbox://styles/mapbox/light-v11',
   dark: 'mapbox://styles/mapbox/dark-v11',
 } as const;
 
-// Initialize Mapbox access token
 export function initializeMapbox() {
   if (MAPBOX_TOKEN) {
     mapboxgl.accessToken = MAPBOX_TOKEN;
@@ -201,7 +198,6 @@ export function getLayerPaint(layer: LayerConfig): Record<string, unknown> {
   return basePaint;
 }
 
-// Get layer layout properties
 export function getLayerLayout(layer: LayerConfig): mapboxgl.AnyLayout {
   return {
     visibility: 'visible',
@@ -209,7 +205,6 @@ export function getLayerLayout(layer: LayerConfig): mapboxgl.AnyLayout {
   } as mapboxgl.AnyLayout;
 }
 
-// Geocoding API helper
 export async function geocodeAddress(query: string): Promise<GeocodingResult[]> {
   if (!MAPBOX_TOKEN || !query.trim()) {
     return [];

@@ -74,7 +74,6 @@ export function HoverTooltip({ x, y, properties, layerConfig }: HoverTooltipProp
   const isSimplified = layerConfig.id === 'zoning';
   const displayLabel = legendItem?.label || value;
 
-  // Get neighborhood if available
   const neighborhood = getNeighborhood(properties);
 
   return (

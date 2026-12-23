@@ -39,7 +39,6 @@ export function getRepresentativePoint(geometry: Geometry): [number, number] | n
       return null;
 
     case 'LineString':
-      // Return midpoint
       if (geometry.coordinates.length >= 2) {
         const midIndex = Math.floor(geometry.coordinates.length / 2);
         return geometry.coordinates[midIndex] as [number, number];

@@ -25,7 +25,6 @@ export function useInspect({ inspectedFeatureId, onInspectedFeatureIdChange }: U
     onInspectedFeatureIdChange(null);
   }, [onInspectedFeatureIdChange]);
 
-  // Get proposals related to the currently inspected feature's layer
   const relatedProposals: Proposal[] = useMemo(() => {
     if (!inspectedFeature) return [];
     return getProposalsByLayerId(inspectedFeature.layerId);

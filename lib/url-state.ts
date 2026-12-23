@@ -1,4 +1,3 @@
-// Default map center: Seattle
 export const SEATTLE_CENTER = {
   lat: 47.6062,
   lng: -122.3321,
@@ -113,7 +112,6 @@ export function parseFiltersParam(filtersString: string): Record<string, Record<
   return result;
 }
 
-// Serialize filters object to string
 export function serializeFiltersParam(filters: Record<string, Record<string, string[]>>): string {
   const parts: string[] = [];
 
@@ -128,7 +126,6 @@ export function serializeFiltersParam(filters: Record<string, Record<string, str
   return parts.join(';');
 }
 
-// Build shareable URL from current state
 export function buildShareableUrl(params: {
   lat: number;
   lng: number;

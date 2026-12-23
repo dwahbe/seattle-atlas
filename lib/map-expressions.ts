@@ -12,7 +12,6 @@ import type { LayerConfig, LegendItem } from '@/types';
  * tests can run it under Bun (the mapbox-gl import above is type-only).
  */
 
-// Build a Mapbox expression for data-driven coloring
 export function buildColorExpression(layer: LayerConfig): mapboxgl.Expression | string {
   // If colorProperty is specified but no legend, use the property value directly
   // This enables data-driven coloring from GeoJSON properties (e.g., transit route colors)
@@ -21,7 +20,6 @@ export function buildColorExpression(layer: LayerConfig): mapboxgl.Expression | 
   }
 
   if (layer.legend.length === 0) {
-    // Use paint fill-color/line-color if specified, otherwise default
     return (
       (layer.paint?.['fill-color'] as string) ||
       (layer.paint?.['line-color'] as string) ||
@@ -33,7 +31,6 @@ export function buildColorExpression(layer: LayerConfig): mapboxgl.Expression | 
     return layer.legend[0].color;
   }
 
-  // Use colorProperty if specified, otherwise try to infer from layer config
   const propertyName = layer.colorProperty || 'ZONELUT';
 
   const overrides = layer.valueOverrides ?? [];
@@ -76,7 +73,6 @@ export function buildColorExpression(layer: LayerConfig): mapboxgl.Expression | 
   return caseExpression;
 }
 
-// Build filter expression from filter state
 export function buildFilterExpression(
   layer: LayerConfig,
   filterState: Record<string, string[]>

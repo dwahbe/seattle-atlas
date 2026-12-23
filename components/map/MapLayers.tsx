@@ -59,7 +59,6 @@ export function MapLayers({ map, layerConfigs, activeLayers, filters, isDark }: 
         }
       }
 
-      // Remove layers that are no longer active
       for (const layerId of addedLayers.current) {
         // Skip casing layers - they're managed with their parent
         if (layerId.endsWith('-casing')) continue;
@@ -118,7 +117,6 @@ export function MapLayers({ map, layerConfigs, activeLayers, filters, isDark }: 
         const config = layerConfigs.find((l) => l.id === layerId);
         if (!config) continue;
 
-        // Add source if not already added
         const sourceId = `source-${config.id}`;
         if (!addedSources.current.has(sourceId) && !map.getSource(sourceId)) {
           map.addSource(sourceId, {
@@ -128,7 +126,6 @@ export function MapLayers({ map, layerConfigs, activeLayers, filters, isDark }: 
           addedSources.current.add(sourceId);
         }
 
-        // Add layer if not already added
         if (!addedLayers.current.has(layerId) && !map.getLayer(layerId)) {
           const beforeId = findBeforeId(config);
 
@@ -172,7 +169,6 @@ export function MapLayers({ map, layerConfigs, activeLayers, filters, isDark }: 
             layout: getLayerLayout(config),
           };
 
-          // Add min/max zoom if specified
           if (config.minZoom !== undefined) {
             layerSpec.minzoom = config.minZoom;
           }

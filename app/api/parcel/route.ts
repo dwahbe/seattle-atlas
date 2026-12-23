@@ -53,12 +53,10 @@ export async function GET(request: NextRequest): Promise<NextResponse<ParcelResp
 
     const data = await response.json();
 
-    // Check for API errors
     if (data.error) {
       throw new Error(data.error.message || 'API error');
     }
 
-    // Check if we got any features back
     if (!data.features || data.features.length === 0) {
       return NextResponse.json({
         pin: '',
@@ -71,11 +69,9 @@ export async function GET(request: NextRequest): Promise<NextResponse<ParcelResp
       });
     }
 
-    // Get the first feature
     const feature = data.features[0];
     const attrs = feature.attributes || {};
 
-    // Extract PIN and area
     const pin = String(attrs.PIN || '').trim();
     // Shape.STArea() is in square feet (State Plane coordinate system).
     // This is the drawn GIS polygon's area, which runs ~0.5-1% off the
@@ -132,7 +128,6 @@ export async function GET(request: NextRequest): Promise<NextResponse<ParcelResp
       // Property info is optional, continue without it
     }
 
-    // Build King County Assessor URL
     const assessorUrl = pin
       ? `https://blue.kingcounty.com/Assessor/eRealProperty/Dashboard.aspx?ParcelNbr=${pin.replace(/-/g, '')}`
       : '';

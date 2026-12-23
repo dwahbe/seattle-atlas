@@ -14,7 +14,6 @@ export function TransitInfo({ feature, compact = false }: TransitInfoProps) {
     ? 'text-base font-semibold text-text-primary mb-1'
     : 'text-lg font-semibold text-text-primary mb-2';
 
-  // Transit stop
   if (feature.layerId === 'transit_stops') {
     return (
       <div>
@@ -26,7 +25,6 @@ export function TransitInfo({ feature, compact = false }: TransitInfoProps) {
     );
   }
 
-  // Transit route
   if (feature.layerId === 'transit_routes') {
     return (
       <div>

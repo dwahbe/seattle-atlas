@@ -49,12 +49,10 @@ export function PanelSearch({ onSelect, variant = 'desktop' }: PanelSearchProps)
   const isVisible = isOpen || isClosing;
   const mounted = useIsMounted();
 
-  // Filter neighborhoods based on query
   const filteredNeighborhoods = query.trim()
     ? NEIGHBORHOODS.filter((n) => n.name.toLowerCase().includes(query.toLowerCase()))
     : NEIGHBORHOODS;
 
-  // Calculate total items for keyboard navigation
   const allItems = useMemo<
     Array<
       | { type: 'neighborhood'; data: (typeof NEIGHBORHOODS)[0] }
@@ -163,7 +161,6 @@ export function PanelSearch({ onSelect, variant = 'desktop' }: PanelSearchProps)
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, open, close]);
 
-  // Debounced search
   const handleSearch = useCallback((value: string) => {
     setQuery(value);
     setSelectedIndex(0);
@@ -190,7 +187,6 @@ export function PanelSearch({ onSelect, variant = 'desktop' }: PanelSearchProps)
     }, 200);
   }, []);
 
-  // Handle item selection
   const handleSelectItem = useCallback(
     (item: (typeof allItems)[0]) => {
       if (item.type === 'neighborhood') {
@@ -218,7 +214,6 @@ export function PanelSearch({ onSelect, variant = 'desktop' }: PanelSearchProps)
     [onSelect, close]
   );
 
-  // Keyboard navigation
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
       if (!isOpen || allItems.length === 0) return;
@@ -254,7 +249,6 @@ export function PanelSearch({ onSelect, variant = 'desktop' }: PanelSearchProps)
   // The search UI (used both inline and in portal)
   const searchUI = (
     <div className={isOpen ? 'shadow-2xl rounded-lg' : ''}>
-      {/* Search Input */}
       <div
         className={`
           flex items-center gap-2 px-3
@@ -319,7 +313,6 @@ export function PanelSearch({ onSelect, variant = 'desktop' }: PanelSearchProps)
         )}
       </div>
 
-      {/* Results dropdown */}
       {isOpen && (
         <div
           className={`
@@ -340,7 +333,6 @@ export function PanelSearch({ onSelect, variant = 'desktop' }: PanelSearchProps)
                 : `No results found for ${query}`)}
           </div>
           <div ref={listRef} className="overflow-y-auto max-h-[inherit] overscroll-contain">
-            {/* Neighborhoods */}
             {filteredNeighborhoods.length > 0 && (
               <div className="py-1">
                 <div className="px-3 py-1.5 text-xs font-medium text-text-tertiary uppercase tracking-wider">
@@ -370,7 +362,6 @@ export function PanelSearch({ onSelect, variant = 'desktop' }: PanelSearchProps)
               </div>
             )}
 
-            {/* Search Results */}
             {results.length > 0 && (
               <div className="py-1 border-t border-border">
                 <div className="px-3 py-1.5 text-xs font-medium text-text-tertiary uppercase tracking-wider">
@@ -440,7 +431,6 @@ export function PanelSearch({ onSelect, variant = 'desktop' }: PanelSearchProps)
         position &&
         createPortal(
           <>
-            {/* Backdrop with blur */}
             <div
               className="fixed inset-0 bg-black/30 backdrop-blur-[2px] z-40"
               onClick={close}
@@ -474,7 +464,6 @@ export function PanelSearch({ onSelect, variant = 'desktop' }: PanelSearchProps)
             >
               {searchUI}
             </div>
-            {/* Keyframes for animations */}
             <style>{`
               @keyframes fadeIn {
                 from { opacity: 0; }

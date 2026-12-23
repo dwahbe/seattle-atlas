@@ -68,7 +68,7 @@ interface InspectData {
   permits: PermitsData | null;
   isLoadingPermits: boolean;
 
-  // Parcel (fetched) - NEW
+  // Parcel (fetched)
   parcelData: ParcelData | null;
   isLoadingParcel: boolean;
 

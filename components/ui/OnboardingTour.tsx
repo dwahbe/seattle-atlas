@@ -55,7 +55,6 @@ function clampRectToViewport(rect: Rect, margin = 8): Rect {
 function getTargetRect(target: TourStep['target']): Rect {
   switch (target) {
     case 'search': {
-      // Target the search input area in the control panel
       const el = document.querySelector('[data-tour="search"]') as HTMLElement | null;
       if (el) {
         const rect = el.getBoundingClientRect();
@@ -70,14 +69,12 @@ function getTargetRect(target: TourStep['target']): Rect {
       return { top: 60, left: 16, width: 296, height: 48 };
     }
     case 'map': {
-      // Target center of the viewport
       const w = window.innerWidth;
       const h = window.innerHeight;
       const size = 200;
       return { top: h / 2 - size / 2, left: w / 2 - size / 2, width: size, height: size };
     }
     case 'layers': {
-      // Target the layers section in the control panel
       const el = document.querySelector('[data-tour="layers"]') as HTMLElement | null;
       if (el) {
         const rect = el.getBoundingClientRect();
@@ -200,7 +197,6 @@ export function OnboardingTour() {
   const targetRect = getTargetRect(step.target);
   const tooltipPos = getTooltipPosition(targetRect);
 
-  // Check for reduced motion preference
   const prefersReducedMotion =
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -234,7 +230,6 @@ export function OnboardingTour() {
         }}
       />
 
-      {/* Tooltip */}
       <div
         className="absolute w-[300px] bg-panel-bg rounded-xl shadow-2xl border border-border p-5"
         style={{
@@ -266,7 +261,6 @@ export function OnboardingTour() {
         </div>
       </div>
 
-      {/* Animation keyframes */}
       <style>{`
         @keyframes fadeSlideIn {
           from { opacity: 0; transform: translateY(8px); }

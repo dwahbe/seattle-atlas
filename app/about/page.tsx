@@ -60,7 +60,6 @@ export default function AboutPage() {
       />
       <PageHeader current="/about" />
 
-      {/* Content */}
       <main id="main-content" className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <article>
           <header className="mb-8 border-b border-border pb-8">

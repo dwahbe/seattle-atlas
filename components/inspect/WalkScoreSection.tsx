@@ -9,7 +9,6 @@ interface WalkScoreSectionProps {
 }
 
 export function WalkScoreSection({ walkScore, isLoading }: WalkScoreSectionProps) {
-  // Don't render if not loading and no data
   if (!isLoading && !walkScore) return null;
 
   const donutSize = 60;

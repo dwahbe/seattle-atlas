@@ -183,17 +183,14 @@ export function formatPropertyValue(value: unknown, transform?: DisplayField['tr
 export function isFieldHidden(layerId: string, fieldKey: string): boolean {
   const config = LAYER_DISPLAY_CONFIGS[layerId];
 
-  // Always hide global hidden fields
   if (GLOBAL_HIDDEN_FIELDS.includes(fieldKey)) {
     return true;
   }
 
-  // Check layer-specific hidden fields
   if (config?.hiddenFields.includes(fieldKey)) {
     return true;
   }
 
-  // Hide fields starting with underscore
   if (fieldKey.startsWith('_')) {
     return true;
   }

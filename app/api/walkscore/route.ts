@@ -74,7 +74,6 @@ export async function GET(request: NextRequest): Promise<NextResponse<WalkScoreR
 
     const data = await response.json();
 
-    // Check for API-level errors
     if (data.status !== 1) {
       // Status codes: 1=success, 2=score unavailable, other=error
       return NextResponse.json({

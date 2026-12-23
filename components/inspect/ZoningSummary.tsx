@@ -46,7 +46,6 @@ export function AllowedUses({ zoneInfo, compact = false }: AllowedUsesProps) {
 
   return (
     <div className={`border-b border-border ${compact ? 'px-4 py-3' : 'p-4'}`}>
-      {/* Allowed Uses */}
       {zoneInfo.allowedUses.length > 0 && (
         <div>
           <div className="flex items-baseline justify-between gap-2 mb-2">
@@ -85,7 +84,6 @@ export function AllowedUses({ zoneInfo, compact = false }: AllowedUsesProps) {
         </div>
       )}
 
-      {/* Not Allowed */}
       {zoneInfo.notAllowedUses.length > 0 && (
         <div className={compact ? 'mt-4' : 'mt-6'}>
           <h3 className="text-xs font-semibold uppercase tracking-wide text-text-secondary mb-2">

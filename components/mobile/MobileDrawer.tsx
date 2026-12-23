@@ -88,10 +88,8 @@ export function MobileDrawer({
     });
   };
 
-  // Use shared data fetching hook
   const data = useInspectData(inspectedFeature, layerConfigs, proposals, clickPoint);
 
-  // Determine which base layer is active
   const activeBaseLayer = BASE_LAYER_IDS.find((id) => activeLayers.includes(id)) || null;
 
   // Remember the user's preferred zoning view so the Simplified/Technical toggle
@@ -109,10 +107,8 @@ export function MobileDrawer({
     else setPreferredBaseLayer(layerId);
   };
 
-  // Check if transit is enabled (any transit layer active)
   const isTransitActive = TRANSIT_LAYER_IDS.some((id) => activeLayers.includes(id));
 
-  // Check if bike layer is enabled
   const isBikeActive = activeLayers.includes(BIKE_LAYER_ID);
 
   // Flatten FilterState into the per-layer value-list shape the Legend expects.
@@ -208,7 +204,6 @@ export function MobileDrawer({
             <div className="mx-auto w-12 h-1.5 rounded-full bg-text-tertiary" aria-hidden="true" />
           </div>
 
-          {/* Header */}
           <div className="flex-none px-4 pb-3">
             <div className="flex items-center">
               <Link href="/" className="group flex items-center min-h-[36px]">
@@ -236,7 +231,6 @@ export function MobileDrawer({
                  INSPECT MODE - Uses shared components with compact prop
                  ============================================================ */
               <div className="pb-[calc(2rem+env(safe-area-inset-bottom))]">
-                {/* Header with back button */}
                 <InspectHeader
                   zoneInfo={data.zoneInfo}
                   parkData={data.parkData}
@@ -267,10 +261,8 @@ export function MobileDrawer({
                   }
                 />
 
-                {/* Park Info - compact */}
                 {data.isPark && data.parkData && <ParkInfo parkData={data.parkData} compact />}
 
-                {/* Walk Score */}
                 {data.isZoning && (
                   <WalkScoreSection
                     walkScore={data.walkScore}
@@ -278,10 +270,8 @@ export function MobileDrawer({
                   />
                 )}
 
-                {/* Allowed Uses - compact */}
                 {data.isZoning && data.zoneInfo && <AllowedUses zoneInfo={data.zoneInfo} compact />}
 
-                {/* Parcel Info - collapsible */}
                 {data.isZoning && (data.isLoadingParcel || data.parcelData) && (
                   <CollapsibleSection
                     title="Property Details"
@@ -297,14 +287,12 @@ export function MobileDrawer({
                   </CollapsibleSection>
                 )}
 
-                {/* Transit Info */}
                 {data.isTransit && (
                   <div className="p-4 border-b border-border">
                     <TransitInfo feature={inspectedFeature} compact />
                   </div>
                 )}
 
-                {/* Development Rules - collapsible */}
                 {data.isZoning && data.zoneInfo && (
                   <CollapsibleSection
                     title="Development Rules"
@@ -315,7 +303,6 @@ export function MobileDrawer({
                   </CollapsibleSection>
                 )}
 
-                {/* Raw Properties - for non-zoning, non-park */}
                 {!data.isZoning && !data.isPark && (
                   <div className="p-4 border-b border-border">
                     <h3 className="text-xs font-semibold uppercase tracking-wide text-text-secondary mb-3">
@@ -325,7 +312,6 @@ export function MobileDrawer({
                   </div>
                 )}
 
-                {/* Nearby Permits - collapsible */}
                 {data.isZoning && (
                   <CollapsibleSection
                     title="Nearby Activity"
@@ -340,7 +326,6 @@ export function MobileDrawer({
                   </CollapsibleSection>
                 )}
 
-                {/* Related Proposals - collapsible */}
                 {data.relatedProposals.length > 0 && (
                   <CollapsibleSection
                     title="Related Proposals"
@@ -357,13 +342,11 @@ export function MobileDrawer({
                  ============================================================ */
               <div className="flex min-h-full flex-col">
                 <div className="flex-1">
-                  {/* Layers */}
                   <div className="p-4 border-b border-border">
                     <h2 className="text-xs font-semibold uppercase tracking-wide text-text-secondary mb-3">
                       Layers
                     </h2>
                     <div className="space-y-1">
-                      {/* Zoning Toggle */}
                       <div className="flex items-center gap-3 py-1 rounded-lg">
                         <div className="flex-1 min-w-0">
                           <div className="font-medium text-sm text-text-primary">Zoning</div>
@@ -378,7 +361,6 @@ export function MobileDrawer({
                           }
                         />
                       </div>
-                      {/* Transit Toggle */}
                       <div className="flex items-center gap-3 py-1 rounded-lg">
                         <div className="flex-1 min-w-0">
                           <div className="font-medium text-sm text-text-primary">Transit</div>
@@ -391,7 +373,6 @@ export function MobileDrawer({
                           onChange={() => onTransitToggle(!isTransitActive)}
                         />
                       </div>
-                      {/* Bike Infrastructure Toggle */}
                       <div className="flex items-center gap-3 py-1 rounded-lg">
                         <div className="flex-1 min-w-0">
                           <div className="font-medium text-sm text-text-primary">
@@ -428,7 +409,6 @@ export function MobileDrawer({
                   )}
                 </div>
 
-                {/* Footer with toggle */}
                 <div className="p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] bg-secondary-bg border-t border-border">
                   <div className="flex flex-col items-start gap-1.5">
                     <div className="flex w-full items-center justify-between gap-2 text-xs">

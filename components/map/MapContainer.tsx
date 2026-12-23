@@ -57,17 +57,14 @@ export function MapContainer() {
     setPinPosition,
   } = useUrlState();
 
-  // Map state
   const { setMap, flyTo, fitBounds } = useMapState(urlViewState);
   const [mapInstance, setMapInstance] = useState<MapboxMap | null>(null);
 
-  // Layer state
   const { layers, activeLayers, getActiveLayerConfigs } = useLayers({
     activeLayers: urlActiveLayers,
     onLayersChange: setUrlActiveLayers,
   });
 
-  // Inspect state
   const {
     inspectedFeature,
     setInspectedFeature,
@@ -78,13 +75,10 @@ export function MapContainer() {
     onInspectedFeatureIdChange: setInspectedFeatureId,
   });
 
-  // Theme
   const { resolvedTheme } = useTheme();
 
-  // Responsive
   const isMobile = useIsMobile();
 
-  // Neighborhood highlight state
   const [highlightedBounds, setHighlightedBounds] = useState<
     [number, number, number, number] | null
   >(null);
@@ -106,10 +100,8 @@ export function MapContainer() {
     setAutoOpened(false);
   }, [clearInspectionBase, setPinPosition]);
 
-  // Get active layer configs
   const activeLayerConfigs = useMemo(() => getActiveLayerConfigs(), [getActiveLayerConfigs]);
 
-  // Map event handlers
   const handleMapLoad = useCallback(
     (map: MapboxMap) => {
       setMapInstance(map);
@@ -147,10 +139,8 @@ export function MapContainer() {
     [setInspectedFeature, setPinPosition]
   );
 
-  // Search handler
   const handleSearchSelect = useCallback(
     (result: SearchResult) => {
-      // Clear any existing highlight
       setHighlightedBounds(null);
 
       // Helper to query and inspect feature at location after map settles.
@@ -267,7 +257,6 @@ export function MapContainer() {
     [activeLayers, setUrlActiveLayers]
   );
 
-  // Bike infrastructure toggle handler
   const handleBikeToggle = useCallback(
     (enabled: boolean) => {
       const withoutBike = activeLayers.filter((id) => id !== BIKE_LAYER_ID);
@@ -282,7 +271,6 @@ export function MapContainer() {
 
   return (
     <div className="relative w-full h-screen overflow-hidden">
-      {/* Map */}
       <MapGL
         viewState={urlViewState}
         onViewStateChange={handleViewStateChange}
@@ -298,7 +286,6 @@ export function MapContainer() {
         showHoverTooltip={!isMobile}
       />
 
-      {/* Map Layers Manager */}
       <MapLayers
         isDark={resolvedTheme === 'dark'}
         map={mapInstance}
@@ -344,7 +331,6 @@ export function MapContainer() {
       ) : (
         /* Desktop Layout */
         <>
-          {/* Control Panel (left) */}
           <ControlPanel
             layers={layers}
             activeLayers={activeLayers}
@@ -356,7 +342,6 @@ export function MapContainer() {
             onSearchSelect={handleSearchSelect}
           />
 
-          {/* Inspect Panel (right) */}
           <InspectPanel
             feature={inspectedFeature}
             proposals={relatedProposals}

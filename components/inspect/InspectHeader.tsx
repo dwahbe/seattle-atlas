@@ -77,7 +77,6 @@ export function InspectHeader({
   if (variant === 'mobile') {
     return (
       <div>
-        {/* Back button */}
         <div className="px-4 pb-2">
           <button
             onClick={onBack || onClose}
@@ -89,7 +88,6 @@ export function InspectHeader({
           </button>
         </div>
 
-        {/* Title */}
         <div className="px-4 pb-3 border-b border-border">
           <div className="text-xs font-medium uppercase tracking-wide text-text-secondary">
             {title}

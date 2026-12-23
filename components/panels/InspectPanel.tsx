@@ -52,7 +52,6 @@ export function InspectPanel({
   const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set());
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Use shared data fetching hook
   const data = useInspectData(feature, layerConfigs, proposals, clickPoint);
 
   // Move focus into panel when a new feature is inspected
@@ -94,7 +93,6 @@ export function InspectPanel({
         ${isOpen ? 'translate-x-0' : 'translate-x-full'}
       `}
     >
-      {/* Header */}
       <InspectHeader
         zoneInfo={data.zoneInfo}
         parkData={data.parkData}
@@ -109,9 +107,7 @@ export function InspectPanel({
         shareUrl={shareUrl}
       />
 
-      {/* Content */}
       <div className="flex-1 overflow-y-auto [scrollbar-gutter:stable]" aria-live="polite">
-        {/* Zoning Summary */}
         {data.isZoning && data.zoneInfo && (
           <ZoningSummary
             zoneInfo={data.zoneInfo}
@@ -120,18 +116,14 @@ export function InspectPanel({
           />
         )}
 
-        {/* Park Info */}
         {data.isPark && data.parkData && <ParkInfo parkData={data.parkData} />}
 
-        {/* Walk Score */}
         {data.isZoning && (
           <WalkScoreSection walkScore={data.walkScore} isLoading={data.isLoadingWalkScore} />
         )}
 
-        {/* Allowed Uses */}
         {data.isZoning && data.zoneInfo && <AllowedUses zoneInfo={data.zoneInfo} />}
 
-        {/* Parcel Info - Property details from King County */}
         {data.isZoning && (data.isLoadingParcel || data.parcelData) && (
           <CollapsibleSection
             title="Property Details"
@@ -142,14 +134,12 @@ export function InspectPanel({
           </CollapsibleSection>
         )}
 
-        {/* Transit Info */}
         {data.isTransit && feature && (
           <div className="p-4 border-b border-border">
             <TransitInfo feature={feature} />
           </div>
         )}
 
-        {/* Development Rules - Collapsible */}
         {data.isZoning && data.zoneInfo && (
           <CollapsibleSection
             title="Development Rules"
@@ -160,7 +150,6 @@ export function InspectPanel({
           </CollapsibleSection>
         )}
 
-        {/* Raw Properties - For non-zoning, non-park layers */}
         {!data.isZoning && !data.isPark && feature && (
           <div className="p-4 border-b border-border">
             <h3 className="text-xs font-semibold uppercase tracking-wide text-text-secondary mb-3">
@@ -170,7 +159,6 @@ export function InspectPanel({
           </div>
         )}
 
-        {/* Nearby Permits - Collapsible */}
         {data.isZoning && (
           <CollapsibleSection
             title="Nearby Activity"
@@ -181,7 +169,6 @@ export function InspectPanel({
           </CollapsibleSection>
         )}
 
-        {/* Related Proposals - Collapsible */}
         {data.relatedProposals.length > 0 && (
           <CollapsibleSection
             title="Related Proposals"

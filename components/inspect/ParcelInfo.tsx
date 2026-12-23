@@ -19,7 +19,6 @@ export function ParcelInfo({
   compact = false,
   headless = false,
 }: ParcelInfoProps) {
-  // Don't render if not loading and no data
   if (!isLoading && !parcelData) return null;
 
   const content = isLoading ? (

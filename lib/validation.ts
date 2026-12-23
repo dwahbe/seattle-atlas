@@ -11,19 +11,16 @@ import { NextResponse } from 'next/server';
 // Schemas
 // ============================================================================
 
-/** Latitude/longitude coordinate pair */
 export const coordsSchema = z.object({
   lat: z.coerce.number().min(-90, 'Latitude must be between -90 and 90').max(90),
   lng: z.coerce.number().min(-180, 'Longitude must be between -180 and 180').max(180),
 });
 
-/** Permits endpoint query parameters */
 export const permitsQuerySchema = coordsSchema.extend({
   radius: z.coerce.number().min(1).max(5000).default(300),
   limit: z.coerce.number().int().min(1).max(50).default(10),
 });
 
-/** Walk Score endpoint query parameters */
 export const walkscoreQuerySchema = coordsSchema.extend({
   address: z.string().max(200).optional().default(''),
 });
