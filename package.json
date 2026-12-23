@@ -38,7 +38,6 @@
     "@tailwindcss/postcss": "^4.3.0",
     "@turf/area": "^7.5.1",
     "@types/bun": "^1.4.5",
-    "@types/mapbox-gl": "^3.5.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.7",
@@ -48,13 +47,5 @@
     "tailwindcss": "^4.3.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0"
-  },
-  "ignoreScripts": [
-    "sharp",
-    "unrs-resolver"
-  ],
-  "trustedDependencies": [
-    "sharp",
-    "unrs-resolver"
-  ]
+  }
 }

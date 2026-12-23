@@ -1,25 +1,20 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  // Enable strict mode for better error catching
   reactStrictMode: true,
 
-  // Remove X-Powered-By header
   poweredByHeader: false,
 
-  // Image optimization configuration
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'api.mapbox.com',
-      },
-    ],
+  // Stop `next dev` from writing its own instruction blocks into AGENTS.md,
+  // which must stay byte-identical to CLAUDE.md. `agentUpgrade: false` also
+  // turns off Next's security upgrade reminders.
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
   },
 
-  // The map lives at `/`. Permanently redirect any links to the old `/map`
-  // route (and anything nested beneath it) so inbound backlinks and shared
-  // URLs keep working.
+  // The map lives at `/`. Permanently redirect the old `/map` route so inbound
+  // backlinks and shared URLs keep working.
   async redirects() {
     return [
       {
@@ -27,15 +22,9 @@ const nextConfig: NextConfig = {
         destination: '/',
         permanent: true,
       },
-      {
-        source: '/map/:path*',
-        destination: '/:path*',
-        permanent: true,
-      },
     ];
   },
 
-  // Headers for security and performance
   async headers() {
     return [
       {
